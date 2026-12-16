@@ -131,6 +131,8 @@ footer{color:var(--mute);font-size:14px;text-align:center;padding:0 16px 32px}
 <legend>5. O que a assistente deve fazer?</legend>
 <p class="hint">Para cada ideia, diga o quanto ela é importante.</p>
 <div id="feats"></div>
+<label class="lbl" for="featOutro">Tem mais alguma coisa que a assistente deve fazer?</label>
+<textarea id="featOutro" name="featOutro" placeholder="Ex.: lembrar a cliente de uma peça que voltou ao estoque, sugerir presentes…"></textarea>
 </fieldset>
 
 <fieldset data-q>
@@ -167,7 +169,7 @@ footer{color:var(--mute);font-size:14px;text-align:center;padding:0 16px 32px}
 <p class="hint">Isso me ajuda a sugerir o caminho que cabe no seu orçamento.</p>
 <select id="invest" name="invest" aria-label="Faixa de investimento">
 <option value="">Escolha</option>
-<option>Até R$ 5 mil</option><option>R$ 5 mil a R$ 10 mil</option><option>R$ 10 mil a R$ 20 mil</option><option>R$ 20 mil a R$ 40 mil</option><option>Acima de R$ 40 mil</option><option>Prefiro conversar</option>
+<option>Até R$ 3 mil</option><option>R$ 3 mil a R$ 5 mil</option><option>R$ 5 mil a R$ 10 mil</option><option>R$ 10 mil a R$ 20 mil</option><option>R$ 20 mil a R$ 40 mil</option><option>Acima de R$ 40 mil</option><option>Prefiro conversar</option>
 </select>
 </fieldset>
 
@@ -238,7 +240,8 @@ function text(){
  add("2. Onde vende", [...vals("canal"), $("canalOutro").value.trim()].filter(Boolean).join(", "));
  add("3. Peças / conversas por mês", [$("pecas").value || "—", $("conversas").value || "—"].join(" / "));
  add("4. Mais importante", vals("obj").join(", "));
- add("5. Funcionalidades", feats.map(([k,t]) => `• ${t}: ${val(k) || "—"}`).join("\n"));
+ const fo = $("featOutro").value.trim();
+ add("5. Funcionalidades", feats.map(([k,t]) => `• ${t}: ${val(k) || "—"}`).join("\n") + (fo ? `\n• Outras: ${fo}` : ""));
  add("6. Provador por foto", val("provar"));
  add("7. Fotos dos produtos", val("fotos"));
  add("8. Data em mente", $("prazo").value.trim());
