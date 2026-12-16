@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Provador virtual – protótipo</title>
+<meta name="claude:search" content="Protótipo navegável de um provador virtual para loja de moda, com cara de app de celular. A pessoa navega pela vitrine, abre uma peça, envia uma foto ou usa uma de exemplo, vê uma prévia ilustrativa da prova, salva looks e conversa com uma assistente de demonstração. Mock-up de app de e-commerce de moda com tons vinho.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16101a);--ink:light-dark(#1d1519,#f3ecef);--mute:light-dark(#6b5a62,#b9a8b0);--brand:light-dark(#8c1d4f,#e27aa6);--on:light-dark(#ffffff,#16101a);--band:light-dark(#7a1845,#2a1020);--soft:light-dark(#f7eef2,#241a21);--line:light-dark(#eadbe2,#3a2b33);--tile:light-dark(#f3e6ec,#2c1f27)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--band);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,label:focus-within,a:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:56px;max-width:1240px;margin:0 auto;padding:32px 24px;align-items:center;min-height:100vh}
+.about{color:#fff;order:-1}
+.about h1{font:400 clamp(34px,4vw,52px)/1.05 "DM Serif Display",Georgia,serif;margin:0 0 16px}
+.about p{color:#f2dbe6;max-width:52ch;margin:0 0 20px}
+.steps{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:10px}
+.steps li{display:flex;gap:12px;align-items:center;font-weight:500}
+.steps b{flex:none;width:32px;height:32px;border-radius:50%;background:#fff;color:#7a1845;display:grid;place-items:center;font-size:15px}
+.about small{display:block;color:#e8c6d6;font-size:14px;max-width:52ch}
+.phone{background:var(--bg);border-radius:36px;height:min(860px,calc(100vh - 64px));min-height:640px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.35);position:relative}
+.top{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 12px;border-bottom:1px solid var(--line)}
+.logo{font:400 24px/1 "DM Serif Display",Georgia,serif;color:var(--brand)}
+.top span{font-size:13px;color:var(--mute)}
+#view{flex:1;overflow-y:auto;padding:18px 18px 24px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:var(--bg)}
+.tabs button{background:none;border:0;padding:8px 4px 12px;min-height:56px;font-size:12px;color:var(--mute);display:grid;justify-items:center;gap:2px}
+.tabs svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8}
+.tabs .on{color:var(--brand);font-weight:600}
+h2{font:400 28px/1.1 "DM Serif Display",Georgia,serif;margin:0 0 6px}
+h3{font-size:17px;margin:20px 0 10px}
+.sub{color:var(--mute);margin:0 0 14px;font-size:15px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px;scrollbar-width:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;min-height:40px;font-size:14px}
+.chip.on{background:var(--brand);color:var(--on);border-color:var(--brand)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:none;border:0;padding:0;text-align:start}
+.pic{background:var(--tile);border-radius:16px;aspect-ratio:3/4;display:grid;place-items:center;overflow:hidden}
+.pic svg{width:72%;height:auto}
+.card b{display:block;font-weight:500;font-size:14px;margin-top:8px;line-height:1.3}
+.card span{color:var(--brand);font-weight:600;font-size:14px}
+.back{background:none;border:0;padding:6px 0;margin-bottom:8px;color:var(--mute);font-size:15px;min-height:40px}
+.hero{aspect-ratio:4/3;margin-bottom:14px}
+.hero svg{width:44%}
+.price{color:var(--brand);font-weight:600;font-size:20px;margin:0 0 12px}
+.sizes{display:flex;gap:8px;flex-wrap:wrap}
+.size{width:48px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-weight:500}
+.size.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tip{background:var(--soft);border-radius:16px;padding:14px;margin:16px 0;font-size:15px;display:flex;gap:10px}
+.tip i{flex:none;width:32px;height:32px;border-radius:50%;background:var(--brand);color:var(--on);display:grid;place-items:center;font-style:normal;font-weight:600;font-size:14px}
+.row{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
+.row .card{flex:none;width:112px}
+.cta{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border-radius:999px;border:0;background:var(--brand);color:var(--on);font-weight:600;font-size:16px;margin-top:10px}
+.cta.ghost{background:none;color:var(--brand);border:2px solid var(--brand)}
+.cta:disabled{opacity:.45;cursor:not-allowed}
+.drop{display:grid;place-items:center;text-align:center;gap:6px;border:2px dashed var(--line);border-radius:18px;padding:22px;background:var(--soft);cursor:pointer;min-height:180px}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.drop img{max-height:220px;border-radius:12px}
+.drop b{color:var(--brand)}
+.mini{display:flex;gap:12px;align-items:center;background:var(--soft);border-radius:14px;padding:10px;margin-bottom:14px}
+.mini .pic{width:56px;flex:none;border-radius:10px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mute);margin:14px 0 4px;cursor:pointer}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--brand);flex:none}
+ul.hints{margin:12px 0 0;padding-left:20px;font-size:14px;color:var(--mute)}
+.load{display:grid;place-items:center;text-align:center;min-height:70%;gap:18px;padding-top:40px}
+.ring{width:64px;height:64px;border-radius:50%;border:5px solid var(--tile);border-top-color:var(--brand);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.lsteps{list-style:none;padding:0;margin:0;display:grid;gap:8px;text-align:start}
+.lsteps li{color:var(--mute)}.lsteps li.done{color:var(--ink)}.lsteps li.done::before{content:"✓ ";color:var(--brand);font-weight:700}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.shot{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:2/3;background:var(--tile)}
+.shot>img,.shot>svg{width:100%;height:100%;object-fit:cover;display:block}
+.shot .wear{position:absolute;left:25%;top:22%;width:50%;height:auto;opacity:.93;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
+.shot em{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.6);color:#fff;font-style:normal;font-size:12px;padding:3px 8px;border-radius:999px}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+.looks{display:grid;gap:12px}
+.look{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center;background:var(--soft);border-radius:16px;padding:10px}
+.look .shot{aspect-ratio:2/3}
+.look b{display:block}.look span{color:var(--brand);font-weight:600;font-size:14px}
+.empty{text-align:center;color:var(--mute);padding:40px 10px}
+.msgs{display:grid;gap:10px;margin-bottom:14px}
+.msg{max-width:86%;padding:10px 14px;border-radius:18px;font-size:15px}
+.msg.me{justify-self:end;background:var(--brand);color:var(--on);border-bottom-right-radius:6px}
+.msg.bot{background:var(--soft);border-bottom-left-radius:6px}
+.msg .row{margin-top:8px}.msg .row .card{width:96px}
+.qs{display:flex;flex-direction:column;gap:8px}
+.qs .chip{text-align:start;white-space:normal}
+.toast{position:absolute;left:16px;right:16px;bottom:76px;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:14px;font-size:14px;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}
+.toast.show{opacity:1;transform:none}
+.demo{font-size:12px;color:var(--mute);text-align:center;margin:18px 0 0}
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr);padding:0;gap:0}.phone{border-radius:0;height:100dvh;min-height:560px;box-shadow:none}.about{order:1;padding:32px 20px 40px}}
+@media(prefers-reduced-motion:reduce){.ring{animation:none}.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="stage">
+<div class="phone">
+ <div class="top"><div class="logo">Ateliê Bella</div><span>provador virtual</span></div>
+ <div id="view" aria-live="polite"></div>
+ <nav class="tabs" id="tabs">
+  <button data-t="home"><svg viewBox="0 0 24 24"><path d="M3 10l9-6 9 6v10H3z"/></svg>Vitrine</button>
+  <button data-t="tryon"><svg viewBox="0 0 24 24"><path d="M8 3l-5 4 3 3 2-1v12h8V9l2 1 3-3-5-4c-1 2-2 3-4 3s-3-1-4-3z"/></svg>Provador</button>
+  <button data-t="looks"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.5-7 10-7 10z"/></svg>Meus looks</button>
+  <button data-t="chat"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>Assistente</button>
+ </nav>
+ <div class="toast" id="toast" role="status"></div>
+</div>
+<section class="about">
+ <h1>Provador virtual para a sua loja</h1>
+ <p>Protótipo navegável de como a cliente escolhe uma peça, envia uma foto e vê como fica nela, sem instalar nada. Abre por um link no WhatsApp ou no Instagram da loja.</p>
+ <ol class="steps">
+  <li><b>1</b>Escolhe a peça na vitrine</li>
+  <li><b>2</b>Envia uma foto de corpo inteiro</li>
+  <li><b>3</b>Vê a prova e salva o look</li>
+  <li><b>4</b>Compra ou chama a vendedora no WhatsApp</li>
+ </ol>
+ <small>Nome da loja, peças, preços e respostas são de exemplo. Aqui a prova é uma prévia ilustrativa; no produto real, a IA gera uma foto realista da cliente vestindo a peça.</small>
+</section>
+</div>
+
+<script>
+{
+const P = [
+ {id:1,n:"Vestido midi floral",p:289,c:"Vestidos",t:"vestido",col:"#e59ab2",pat:"flor",tip:"Perfeito para casamento de dia ou brunch. Fica lindo com sandália nude e bolsa de palha.",w:[5,4]},
+ {id:2,n:"Vestido slip de cetim",p:259,c:"Vestidos",t:"slip",col:"#b98b5e",tip:"Elegante sem esforço. À noite, combine com salto fino; de dia, com uma camisa por cima.",w:[8,4]},
+ {id:3,n:"Conjunto de linho",p:349,c:"Conjuntos",t:"conjunto",col:"#d6c7ab",tip:"Fresco e versátil: use junto ou separe as peças para montar outros looks.",w:[4,8]},
+ {id:4,n:"Blusa ombro a ombro",p:139,c:"Blusas",t:"blusa",col:"#f4f1ee",tip:"Valoriza o colo. Fica ótima com saia plissada ou jeans de cintura alta.",w:[5,3]},
+ {id:5,n:"Saia plissada",p:179,c:"Saias",t:"saia",col:"#6a8caf",tip:"O movimento da plissada alonga a silhueta. Combine com blusa clara para equilibrar.",w:[4,8]},
+ {id:6,n:"Macacão pantalona",p:319,c:"Conjuntos",t:"macacao",col:"#3d5a80",tip:"Uma peça só e o look está pronto. Marque a cintura com um cinto fino.",w:[2,4]},
+ {id:7,n:"Vestido tubinho",p:229,c:"Vestidos",t:"tubinho",col:"#2a2328",tip:"Clássico que vai do trabalho ao jantar. Troque o sapato e muda tudo.",w:[8,5]},
+ {id:8,n:"Camisa listrada",p:159,c:"Blusas",t:"blusa",col:"#4a6fa5",pat:"lista",tip:"Coringa: aberta sobre o slip, por dentro da saia ou com nó na cintura.",w:[5,2]}
+];
+const CATS = ["Todos","Vestidos","Conjuntos","Blusas","Saias"];
+const SIZES = ["PP","P","M","G","GG"];
+const FAQ = [
+ {q:"O que usar num casamento de dia?",a:"Para casamento de dia, aposte em tecidos leves e cores claras ou estampadas. Separei duas opções que são sucesso aqui:",ids:[1,3]},
+ {q:"Como sei qual tamanho é o meu?",a:"Me conta sua altura e o tamanho que você costuma usar em calça jeans que eu te indico o ideal para cada peça. Se preferir, a vendedora te ajuda pelo WhatsApp 😊"},
+ {q:"O que combina com a saia plissada?",a:"A saia plissada fica linda com peças claras e mais justinhas em cima. Olha essas:",ids:[4,8]},
+ {q:"Vocês entregam na minha cidade?",a:"Entregamos para todo o Brasil e, na cidade, em até 24h. Quer que eu chame a vendedora para calcular o frete?"}
+];
+const S = {view:"home",cat:"Todos",pid:null,size:null,photo:null,sample:false,ok:false,looks:[],chat:[],step:0};
+const $ = id => document.getElementById(id);
+const V = $("view");
+const brl = v => "R$ " + v.toLocaleString("pt-BR");
+const byId = id => P.find(p => p.id === id);
+let uid = 0;
+
+function svg(p){
+ const k = "g" + (++uid), s = 'stroke="rgba(0,0,0,.18)" stroke-width="1.2"';
+ let defs = "", f = p.col;
+ if(p.pat === "flor"){ defs = `<pattern id="${k}" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="${p.col}"/><circle cx="4" cy="4" r="2.3" fill="#fff" opacity=".85"/><circle cx="11" cy="10" r="1.9" fill="#a42a57"/><circle cx="11" cy="3" r="1" fill="#5c8a5a"/></pattern>`; f = `url(#${k})`; }
+ if(p.pat === "lista"){ defs = `<pattern id="${k}" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#fff"/><rect width="3.5" height="8" fill="${p.col}"/></pattern>`; f = `url(#${k})`; }
+ const sh = {
+  vestido:`<path d="M48 18L45 6M72 18L75 6" stroke="${p.col}" stroke-width="3"/><path d="M44 18Q60 27 76 18L80 58Q60 64 40 58Z" fill="${f}" ${s}/><path d="M40 58Q60 64 80 58L102 150Q60 160 18 150Z" fill="${f}" ${s}/>`,
+  slip:`<path d="M50 16L47 4M70 16L73 4" stroke="${p.col}" stroke-width="2"/><path d="M46 16Q60 26 74 16L80 60L90 150Q60 156 30 150L40 60Z" fill="${f}" ${s}/>`,
+  tubinho:`<path d="M42 14Q60 24 78 14L83 30L82 60L78 142Q60 148 42 142L38 60L37 30Z" fill="${f}" ${s}/>`,
+  blusa:`<path d="M30 28L50 16Q60 26 70 16L90 28L106 56L88 64L84 50L84 122Q60 128 36 122L36 50L32 64L14 56Z" fill="${f}" ${s}/>`,
+  saia:`<path d="M38 26H82V38H38Z" fill="${p.col}" ${s}/><path d="M38 38H82L102 140Q60 150 18 140Z" fill="${f}" ${s}/><path d="M50 40L42 142M60 40V146M70 40L78 142" stroke="rgba(0,0,0,.15)"/>`,
+  conjunto:`<path d="M36 14Q60 24 84 14L98 30L88 38L86 32L86 54Q60 58 34 54L34 32L32 38L22 30Z" fill="${f}" ${s}/><path d="M38 62H82L94 152H68L60 92L52 152H26Z" fill="${f}" ${s}/>`,
+  macacao:`<path d="M46 10L44 2M74 10L76 2" stroke="${p.col}" stroke-width="3"/><path d="M44 10Q60 20 76 10L80 64H40Z" fill="${f}" ${s}/><path d="M40 64H80L94 152H68L60 98L52 152H26Z" fill="${f}" ${s}/><path d="M40 62H80V68H40Z" fill="rgba(0,0,0,.25)"/>`
+ }[p.t];
+ return `<svg viewBox="0 0 120 160" aria-hidden="true"><defs>${defs}</defs>${sh}</svg>`;
+}
+const person = () => `<svg viewBox="0 0 200 300" preserveAspectRatio="xMidYMid slice" aria-label="Foto de exemplo"><rect width="200" height="300" fill="#e9dde3"/><rect y="230" width="200" height="70" fill="#dccbd3"/><circle cx="100" cy="52" r="22" fill="#c48f72"/><path d="M78 46Q80 22 100 24Q122 22 124 50Q126 70 118 78L116 52Q100 44 84 52L82 78Q74 66 78 46Z" fill="#3b2a24"/><rect x="92" y="72" width="16" height="14" fill="#c48f72"/><path d="M70 88Q100 78 130 88L136 170L128 172L124 120L122 180H78L76 120L72 172L64 170Z" fill="#cdb9c3"/><path d="M80 178H120L118 280H104L100 200L96 280H82Z" fill="#b9a3ae"/><path d="M64 170L60 214L68 214L72 172ZM136 170L140 214L132 214L128 172Z" fill="#c48f72"/></svg>`;
+const shot = (ph, sm, p, lab) => `<div class="shot">${sm ? person() : `<img src="${ph}" alt="Sua foto">`}${p ? `<div class="wear">${svg(p)}</div>` : ""}${lab ? `<em>${lab}</em>` : ""}</div>`;
+const card = p => `<button class="card" data-p="${p.id}"><div class="pic">${svg(p)}</div><b>${p.n}</b><span>${brl(p.p)}</span></button>`;
+
+function toast(t){ const e = $("toast"); e.textContent = t; e.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove("show"), 3200); }
+
+const views = {
+ home(){
+  const list = P.filter(p => S.cat === "Todos" || p.c === S.cat);
+  return `<h2>Oi! Pronta pra provar? 💕</h2><p class="sub">Escolha uma peça e veja como ela fica em você.</p>
+  <div class="chips">${CATS.map(c => `<button class="chip${c === S.cat ? " on" : ""}" data-cat="${c}">${c}</button>`).join("")}</div>
+  <div class="grid">${list.map(card).join("")}</div><p class="demo">Peças e preços de exemplo</p>`;
+ },
+ product(){
+  const p = byId(S.pid);
+  return `<button class="back" data-go="home">← Vitrine</button><div class="pic hero">${svg(p)}</div>
+  <h2>${p.n}</h2><p class="price">${brl(p.p)}</p>
+  <div class="sizes">${SIZES.map(z => `<button class="size${S.size === z ? " on" : ""}" data-size="${z}">${z}</button>`).join("")}</div>
+  <div class="tip"><i>IA</i><div><b>Dica da assistente</b><br>${p.tip}</div></div>
+  <button class="cta" data-go="tryon">👗 Provar em mim</button>
+  <button class="cta ghost" data-buy>Comprar</button>
+  <h3>Combina com</h3><div class="row">${p.w.map(i => card(byId(i))).join("")}</div>`;
+ },
+ tryon(){
+  if(!S.pid) return `<h2>Provador</h2><p class="sub">Escolha primeiro a peça que você quer provar.</p><button class="cta" data-go="home">Ir para a vitrine</button>`;
+  const p = byId(S.pid), has = S.photo || S.sample;
+  return `<button class="back" data-go="product">← Voltar à peça</button><h2>Provar em mim</h2>
+  <div class="mini"><div class="pic">${svg(p)}</div><div><b>${p.n}</b><br><span class="sub">${brl(p.p)}</span></div></div>
+  <label class="drop" for="file">${S.photo ? `<img src="${S.photo}" alt="Sua foto">` : S.sample ? `<div style="width:120px">${shot(null, true)}</div>` : `<span style="font-size:32px">📷</span>`}
+   <b>${has ? "Trocar foto" : "Enviar uma foto sua"}</b><span class="sub" style="margin:0">De corpo inteiro, de frente</span>
+   <input type="file" id="file" accept="image/*"></label>
+  ${has ? "" : `<button class="cta ghost" data-sample>Usar foto de exemplo</button>`}
+  <ul class="hints"><li>Boa luz, de preferência natural</li><li>Roupa mais justa ajuda a IA</li><li>Fundo simples, sem outras pessoas</li></ul>
+  <label class="check"><input type="checkbox" id="ok" ${S.ok ? "checked" : ""}><span>Autorizo o uso da minha foto só para esta prova. Ela é apagada automaticamente em 30 dias.</span></label>
+  <button class="cta" data-run ${has && S.ok ? "" : "disabled"}>Gerar minha prova</button>`;
+ },
+ loading(){
+  const st = ["Analisando sua foto","Ajustando a peça ao seu corpo","Finalizando os detalhes"];
+  return `<div class="load"><div class="ring"></div><h2>Preparando sua prova…</h2>
+  <ul class="lsteps">${st.map((t,i) => `<li class="${i < S.step ? "done" : ""}">${t}</li>`).join("")}</ul>
+  <p class="note">No produto real, leva de 15 a 30 segundos.</p></div>`;
+ },
+ result(){
+  const p = byId(S.pid);
+  return `<button class="back" data-go="tryon">← Provador</button><h2>Ficou linda! ✨</h2><p class="sub">${p.n} · ${brl(p.p)}</p>
+  <div class="duo">${shot(S.photo, S.sample, null, "Antes")}${shot(S.photo, S.sample, p, "Com a peça")}</div>
+  <p class="note">Prévia ilustrativa do protótipo. No produto final, a IA gera uma foto realista com você vestindo a peça.</p>
+  <div class="tip"><i>IA</i><div>${p.tip}</div></div>
+  <button class="cta" data-buy>Comprar ${S.size ? "no tamanho " + S.size : ""}</button>
+  <button class="cta ghost" data-save>♡ Salvar look</button>
+  <button class="cta ghost" data-go="home">Provar outra peça</button>`;
+ },
+ looks(){
+  if(!S.looks.length) return `<h2>Meus looks</h2><div class="empty">Você ainda não salvou nenhum look.<br>Prove uma peça e toque em “Salvar look”.</div><button class="cta" data-go="home">Ir para a vitrine</button>`;
+  return `<h2>Meus looks</h2><p class="sub">Suas provas salvas neste aparelho.</p><div class="looks">${S.looks.map((l,i) => { const p = byId(l.pid);
+   return `<div class="look">${shot(l.photo, l.sample, p)}<div><b>${p.n}</b><span>${brl(p.p)}</span><button class="cta ghost" style="min-height:40px;font-size:14px" data-p="${p.id}">Ver peça</button></div></div>`; }).join("")}</div>`;
+ },
+ chat(){
+  const m = S.chat.length ? S.chat : [{bot:1,t:"Oi! Sou a assistente do Ateliê Bella 💕 Posso te ajudar a escolher looks, tamanhos e combinações. O que você procura hoje?"}];
+  return `<h2>Assistente</h2><div class="msgs">${m.map(x => `<div class="msg ${x.bot ? "bot" : "me"}">${x.t}${x.ids ? `<div class="row">${x.ids.map(i => card(byId(i))).join("")}</div>` : ""}</div>`).join("")}</div>
+  <div class="qs">${FAQ.map((f,i) => `<button class="chip" data-q="${i}">${f.q}</button>`).join("")}</div>
+  <p class="demo">Respostas de demonstração. No produto real, a IA responde qualquer pergunta com base no catálogo da loja.</p>`;
+ }
+};
+
+function render(){
+ V.innerHTML = views[S.view]();
+ const tab = {home:"home",product:"home",tryon:"tryon",loading:"tryon",result:"tryon",looks:"looks",chat:"chat"}[S.view];
+ document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.t === tab));
+ if(S.view === "chat") V.scrollTop = V.scrollHeight;
+}
+function go(v){ S.view = v; render(); if(v !== "chat") V.scrollTop = 0; }
+
+function run(){
+ S.step = 0; go("loading");
+ const tick = () => { S.step++; if(S.view !== "loading") return; if(S.step > 3) return go("result"); render(); setTimeout(tick, 1100); };
+ setTimeout(tick, 1100);
+}
+
+V.addEventListener("click", e => {
+ const b = e.target.closest("button"); if(!b) return;
+ const d = b.dataset;
+ if(d.cat){ S.cat = d.cat; render(); }
+ else if(d.p){ S.pid = +d.p; S.size = null; go("product"); }
+ else if(d.go){ go(d.go); }
+ else if(d.size){ S.size = d.size; render(); }
+ else if("sample" in d){ S.sample = true; S.photo = null; render(); }
+ else if("run" in d){ run(); }
+ else if("buy" in d){ toast("No produto real, aqui a cliente vai para o checkout da loja ou fala com a vendedora no WhatsApp."); }
+ else if("save" in d){ S.looks.unshift({pid:S.pid, photo:S.photo, sample:S.sample}); toast("Look salvo em Meus looks ♡"); }
+ else if(d.q){ const f = FAQ[+d.q]; S.chat = (S.chat.length ? S.chat : [{bot:1,t:"Oi! Sou a assistente do Ateliê Bella 💕 Posso te ajudar a escolher looks, tamanhos e combinações. O que você procura hoje?"}]).concat({t:f.q},{bot:1,t:f.a,ids:f.ids}); render(); }
+});
+V.addEventListener("change", e => {
+ if(e.target.id === "ok"){ S.ok = e.target.checked; render(); }
+ if(e.target.id === "file" && e.target.files[0]){ if(S.photo) URL.revokeObjectURL(S.photo); S.photo = URL.createObjectURL(e.target.files[0]); S.sample = false; render(); }
+});
+$("tabs").addEventListener("click", e => { const b = e.target.closest("button"); if(b) go(b.dataset.t); });
+
+const keep = () => ({view:S.view === "loading" ? "tryon" : S.view, cat:S.cat, pid:S.pid, size:S.size, sample:S.sample, ok:S.ok, chat:S.chat, looks:S.looks.filter(l => l.sample)});
+function start(d){
+ Object.assign(S, d || {});
+ if(!S.pid && /product|result/.test(S.view)) S.view = "home";
+ if(S.view === "result" && !S.sample) S.view = "tryon";
+ render();
+}
+window.claude?.hot?.snapshot(keep);
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
