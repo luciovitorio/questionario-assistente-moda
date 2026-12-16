@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assistente de moda para a sua loja</title>
+<meta name="claude:search" content="Questionário curto para uma loja de moda descrever a assistente virtual que deseja, com perguntas sobre a loja, funcionalidades, fotos dos produtos, prazo e investimento. A pessoa responde no próprio ritmo, as respostas ficam salvas no navegador e são enviadas pelo WhatsApp ou copiadas. Formulário de briefing em uma página, com faixa de cor vinho e campos em cartões.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16101a);--ink:light-dark(#1d1519,#f3ecef);--mute:light-dark(#6b5a62,#b9a8b0);--brand:light-dark(#8c1d4f,#e27aa6);--band:#7a1845;--soft:light-dark(#f7eef2,#241a21);--line:light-dark(#e6d6dd,#3a2b33);--ok:light-dark(#1f7a4d,#5fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--band);color:#fff;padding:44px 16px 36px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+header .wrap{padding:0}
+h1{font:400 clamp(32px,7vw,48px)/1.05 "DM Serif Display",Georgia,serif;margin:0 0 14px}
+header p{margin:0;max-width:60ch;color:#f6e3ec}
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:12px;padding:10px 16px}
+.track{flex:1;height:8px;background:var(--soft);border-radius:8px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--brand);transition:width .3s}
+.bar small{color:var(--mute);font-size:14px;white-space:nowrap}
+main{padding:24px 0 48px}
+h2{font:400 26px/1.15 "DM Serif Display",Georgia,serif;color:var(--brand);margin:36px 0 12px}
+fieldset{border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 0 14px;background:var(--soft)}
+legend{font-weight:600;padding:0 6px;font-size:17px}
+.hint{color:var(--mute);font-size:14px;margin:2px 0 10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{position:relative}
+.opts input{position:absolute;opacity:0;inset:0;margin:0}
+.opts span{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg);cursor:pointer;font-size:15px}
+.opts input:checked+span{background:var(--brand);border-color:var(--brand);color:var(--bg);font-weight:500}
+.opts input:focus-visible+span{outline:3px solid var(--brand);outline-offset:2px}
+input[type=text],textarea,select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px;min-height:44px}
+textarea{min-height:88px;resize:vertical}
+input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--brand);outline-offset:1px}
+.lbl{display:block;font-size:15px;margin:12px 0 6px}
+.feat{display:grid;gap:6px;padding:12px 0;border-top:1px solid var(--line)}
+.feat:first-of-type{border-top:0;padding-top:4px}
+.feat b{font-weight:500}
+.send{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:28px}
+.send h2{margin-top:0}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;border-radius:999px;font:600 16px Inter,sans-serif;text-decoration:none;cursor:pointer;border:2px solid var(--brand)}
+.wa{background:var(--brand);color:var(--bg)}
+.cp{background:transparent;color:var(--brand)}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#status{color:var(--ok);font-size:15px;min-height:1.5em;margin:10px 0 0}
+#fallback{display:none;margin-top:10px;min-height:180px;font-size:14px}
+footer{color:var(--mute);font-size:14px;text-align:center;padding:0 16px 32px}
+@media(prefers-reduced-motion:reduce){.fill{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Sua assistente de moda</h1>
+<p>Algumas perguntas rápidas para eu entender a sua loja e montar uma proposta com caminhos, prazo e valores. Responda no seu tempo: o que você preencher fica salvo neste aparelho. Quando terminar, é só tocar em <strong>Enviar pelo WhatsApp</strong>.</p>
+</div></header>
+
+<div class="bar"><div class="wrap"><div class="track"><div class="fill" id="fill"></div></div><small id="prog">0 de 11 respondidas</small></div></div>
+
+<main><div class="wrap">
+<form id="f" autocomplete="off">
+
+<fieldset>
+<legend>Para começar</legend>
+<label class="lbl" for="nome">Seu nome</label>
+<input type="text" id="nome" name="nome">
+<label class="lbl" for="loja">Nome da loja</label>
+<input type="text" id="loja" name="loja">
+</fieldset>
+
+<h2>Sobre a loja</h2>
+
+<fieldset data-q>
+<legend>1. A loja é física, online ou as duas?</legend>
+<div class="opts">
+<label><input type="radio" name="tipo" id="tipo1" value="Física"><span>Física</span></label>
+<label><input type="radio" name="tipo" id="tipo2" value="Online"><span>Online</span></label>
+<label><input type="radio" name="tipo" id="tipo3" value="As duas"><span>As duas</span></label>
+</div>
+</fieldset>
+
+<fieldset data-q>
+<legend>2. Onde você vende hoje?</legend>
+<p class="hint">Pode marcar mais de uma.</p>
+<div class="opts">
+<label><input type="checkbox" name="canal" id="canal1" value="Site próprio"><span>Site próprio</span></label>
+<label><input type="checkbox" name="canal" id="canal2" value="Nuvemshop"><span>Nuvemshop</span></label>
+<label><input type="checkbox" name="canal" id="canal3" value="Shopify"><span>Shopify</span></label>
+<label><input type="checkbox" name="canal" id="canal4" value="Instagram"><span>Instagram</span></label>
+<label><input type="checkbox" name="canal" id="canal5" value="WhatsApp"><span>WhatsApp</span></label>
+<label><input type="checkbox" name="canal" id="canal6" value="Só na loja física"><span>Só na loja física</span></label>
+</div>
+<label class="lbl" for="canalOutro">Outro sistema ou plataforma?</label>
+<input type="text" id="canalOutro" name="canalOutro" placeholder="Ex.: Tray, Bling, planilha…">
+</fieldset>
+
+<fieldset data-q>
+<legend>3. Tamanho da operação</legend>
+<label class="lbl" for="pecas">Quantas peças diferentes a loja tem, mais ou menos?</label>
+<select id="pecas" name="pecas">
+<option value="">Escolha</option>
+<option>Até 100</option><option>100 a 300</option><option>300 a 1.000</option><option>Mais de 1.000</option>
+</select>
+<label class="lbl" for="conversas">Quantas clientes falam com a loja pelo WhatsApp por mês?</label>
+<select id="conversas" name="conversas">
+<option value="">Escolha</option>
+<option>Até 100</option><option>100 a 500</option><option>500 a 2.000</option><option>Mais de 2.000</option><option>Não sei dizer</option>
+</select>
+</fieldset>
+
+<h2>Sobre a assistente</h2>
+
+<fieldset data-q>
+<legend>4. O que é mais importante para você?</legend>
+<p class="hint">Marque o que fizer sentido.</p>
+<div class="opts">
+<label><input type="checkbox" name="obj" id="obj1" value="Vender mais"><span>Vender mais</span></label>
+<label><input type="checkbox" name="obj" id="obj2" value="Atender fora do horário"><span>Atender fora do horário</span></label>
+<label><input type="checkbox" name="obj" id="obj3" value="Reduzir trocas"><span>Reduzir trocas</span></label>
+<label><input type="checkbox" name="obj" id="obj4" value="Oferecer algo diferente"><span>Oferecer algo diferente</span></label>
+<label><input type="checkbox" name="obj" id="obj5" value="Aliviar a equipe de atendimento"><span>Aliviar a equipe</span></label>
+</div>
+</fieldset>
+
+<fieldset data-q>
+<legend>5. O que a assistente deve fazer?</legend>
+<p class="hint">Para cada ideia, diga o quanto ela é importante.</p>
+<div id="feats"></div>
+</fieldset>
+
+<fieldset data-q>
+<legend>6. No provador por foto, a cliente experimentaria…</legend>
+<div class="opts">
+<label><input type="radio" name="provar" id="provar1" value="Só roupas da loja"><span>Só roupas da loja</span></label>
+<label><input type="radio" name="provar" id="provar2" value="Roupas da loja e as que ela já tem"><span>Da loja e as que ela já tem</span></label>
+<label><input type="radio" name="provar" id="provar3" value="Não preciso de provador"><span>Não preciso de provador</span></label>
+</div>
+</fieldset>
+
+<h2>Sobre as fotos dos produtos</h2>
+
+<fieldset data-q>
+<legend>7. Como são as fotos dos produtos hoje?</legend>
+<div class="opts">
+<label><input type="radio" name="fotos" id="fotos1" value="Peça em fundo neutro"><span>Peça em fundo neutro</span></label>
+<label><input type="radio" name="fotos" id="fotos2" value="No manequim"><span>No manequim</span></label>
+<label><input type="radio" name="fotos" id="fotos3" value="Vestida por modelo"><span>Vestida por modelo</span></label>
+<label><input type="radio" name="fotos" id="fotos4" value="Um pouco de cada"><span>Um pouco de cada</span></label>
+</div>
+<p class="hint">Se puder, me mande 3 ou 4 fotos de produtos direto no WhatsApp. Elas me ajudam a ver se o provador vai funcionar bem.</p>
+</fieldset>
+
+<h2>Para finalizar</h2>
+
+<fieldset data-q>
+<legend>8. Tem alguma data em mente para começar a usar?</legend>
+<input type="text" id="prazo" name="prazo" placeholder="Ex.: lançamento da coleção de verão, Dia das Mães…" aria-label="Data em mente">
+</fieldset>
+
+<fieldset data-q>
+<legend>9. Quanto você gostaria de investir na criação?</legend>
+<p class="hint">Isso me ajuda a sugerir o caminho que cabe no seu orçamento.</p>
+<select id="invest" name="invest" aria-label="Faixa de investimento">
+<option value="">Escolha</option>
+<option>Até R$ 5 mil</option><option>R$ 5 mil a R$ 10 mil</option><option>R$ 10 mil a R$ 20 mil</option><option>R$ 20 mil a R$ 40 mil</option><option>Acima de R$ 40 mil</option><option>Prefiro conversar</option>
+</select>
+</fieldset>
+
+<fieldset data-q>
+<legend>10. Algum app ou loja que você admira?</legend>
+<p class="hint">Pode ser o Alta ou outro. Conte o que gosta e o que não gostaria de ter.</p>
+<textarea id="refs" name="refs" aria-label="Referências"></textarea>
+</fieldset>
+
+<fieldset data-q>
+<legend>11. Quer contar mais alguma coisa?</legend>
+<textarea id="extra" name="extra" aria-label="Observações"></textarea>
+</fieldset>
+
+<section class="send">
+<h2>Pronto para enviar</h2>
+<p style="margin:0">Suas respostas vão como uma mensagem já formatada. Você pode revisar antes de mandar.</p>
+<div class="btns">
+<a class="btn wa" id="wa" href="https://wa.me/" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+<button type="button" class="btn cp" id="cp">Copiar respostas</button>
+</div>
+<p id="status" role="status"></p>
+<textarea id="fallback" readonly aria-label="Respostas para copiar"></textarea>
+</section>
+
+</form>
+</div></main>
+<footer>Obrigado pelo seu tempo! 💬</footer>
+
+<script>
+{
+const WA = "5521993162887"; // número com DDI e DDD, só dígitos, ex.: 5511999999999
+const KEY = "questionario-loja-v1";
+const feats = [
+ ["f1","Tirar dúvidas de looks e combinações"],
+ ["f2","Provar peças por foto"],
+ ["f3","Indicar o tamanho certo"],
+ ["f4","Montar looks completos com peças da loja"],
+ ["f5","Fechar a compra pela conversa"],
+ ["f6","Avisar das novidades e promoções"]
+];
+const lv = [["n","Não preciso"],["b","Seria bom"],["e","Essencial"]];
+document.getElementById("feats").innerHTML = feats.map(([k,t]) =>
+ `<div class="feat"><b>${t}</b><div class="opts">${lv.map(([s,l]) =>
+ `<label><input type="radio" name="${k}" id="${k}${s}" value="${l}"><span>${l}</span></label>`).join("")}</div></div>`).join("");
+
+const form = document.getElementById("f");
+const $ = id => document.getElementById(id);
+const all = () => [...form.querySelectorAll("input,textarea,select")].filter(e => e.id && e.id !== "fallback");
+const val = n => { const c = form.querySelector(`input[name="${n}"]:checked`); return c ? c.value : ""; };
+const vals = n => [...form.querySelectorAll(`input[name="${n}"]:checked`)].map(e => e.value);
+
+function load(){
+ try{ const d = JSON.parse(localStorage.getItem(KEY) || "{}");
+  all().forEach(e => { if(!(e.id in d)) return; if(/checkbox|radio/.test(e.type)) e.checked = !!d[e.id]; else e.value = d[e.id]; });
+ }catch(_){}
+}
+function save(){
+ try{ const d = {}; all().forEach(e => d[e.id] = /checkbox|radio/.test(e.type) ? e.checked : e.value); localStorage.setItem(KEY, JSON.stringify(d)); }catch(_){}
+}
+function text(){
+ const L = [];
+ const add = (q,a) => L.push(`*${q}*\n${a || "—"}`);
+ L.push("Olá! Seguem minhas respostas sobre a assistente de moda 😊");
+ add("Nome", $("nome").value.trim());
+ add("Loja", $("loja").value.trim());
+ add("1. Tipo de loja", val("tipo"));
+ add("2. Onde vende", [...vals("canal"), $("canalOutro").value.trim()].filter(Boolean).join(", "));
+ add("3. Peças / conversas por mês", [$("pecas").value || "—", $("conversas").value || "—"].join(" / "));
+ add("4. Mais importante", vals("obj").join(", "));
+ add("5. Funcionalidades", feats.map(([k,t]) => `• ${t}: ${val(k) || "—"}`).join("\n"));
+ add("6. Provador por foto", val("provar"));
+ add("7. Fotos dos produtos", val("fotos"));
+ add("8. Data em mente", $("prazo").value.trim());
+ add("9. Investimento", $("invest").value);
+ add("10. Referências", $("refs").value.trim());
+ add("11. Mais alguma coisa", $("extra").value.trim());
+ return L.join("\n\n");
+}
+function progress(){
+ const qs = [...form.querySelectorAll("fieldset[data-q]")];
+ const done = qs.filter(fs => [...fs.querySelectorAll("input,textarea,select")].some(e => /checkbox|radio/.test(e.type) ? e.checked : e.value.trim())).length;
+ $("fill").style.width = (done / qs.length * 100) + "%";
+ $("prog").textContent = `${done} de ${qs.length} respondidas`;
+}
+function refresh(){
+ $("wa").href = `https://wa.me/${WA}?text=${encodeURIComponent(text())}`;
+ progress();
+}
+form.addEventListener("input", () => { save(); refresh(); });
+form.addEventListener("change", () => { save(); refresh(); });
+form.addEventListener("submit", e => e.preventDefault());
+$("wa").addEventListener("click", () => { $("status").textContent = "Abrindo o WhatsApp… confira a mensagem e toque em enviar."; });
+$("cp").addEventListener("click", async () => {
+ const t = text();
+ try{ await navigator.clipboard.writeText(t); $("status").textContent = "Respostas copiadas! Agora é só colar na nossa conversa do WhatsApp."; }
+ catch(_){ const f = $("fallback"); f.value = t; f.style.display = "block"; f.focus(); f.select(); $("status").textContent = "Selecione o texto abaixo e copie."; }
+});
+load();
+refresh();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
