@@ -66,15 +66,20 @@ h3{font-size:17px;margin:20px 0 10px}
 .cta.small{min-height:40px;font-size:14px;margin-top:6px}
 .cta svg{width:20px;height:20px;fill:currentColor}
 .cta:disabled{opacity:.45;cursor:not-allowed}
-.drops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .drop{display:grid;place-items:center;align-content:center;text-align:center;gap:4px;border:2px dashed var(--line);border-radius:18px;padding:14px 10px;background:var(--soft);cursor:pointer;min-height:190px;position:relative}
 .drop input{position:absolute;opacity:0;width:1px;height:1px}
 .drop img{max-height:120px;border-radius:12px}
 .drop b{color:var(--brand);font-size:15px}
 .drop .sub{font-size:13px;margin:0}
+.selfie{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin-top:12px;cursor:pointer;position:relative}
+.selfie input{position:absolute;opacity:0;width:1px;height:1px}
+.selfie b{display:block;font-size:15px;color:var(--brand)}.selfie .sub{display:block;margin:0;font-size:13px}
+.selfie .face{flex:none;width:52px;height:52px;border-radius:50%;overflow:hidden;background:var(--soft);display:grid;place-items:center}
+.selfie .face img{width:100%;height:100%;object-fit:cover}
+.selfie .add{font-size:22px;color:var(--brand);border:2px dashed var(--line)}
 .drop .face{width:84px;aspect-ratio:1;border-radius:50%;overflow:hidden}
 .drop .face img,.drop .face svg{width:100%;height:100%;object-fit:cover;max-height:none;border-radius:0}
-.drop .body{width:72px}
+.drop .body{width:110px}
 .mini{display:flex;gap:12px;align-items:center;background:var(--soft);border-radius:14px;padding:10px;margin-bottom:14px}
 .mini .pic{width:56px;flex:none;border-radius:10px}
 .check{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mute);margin:14px 0 4px;cursor:pointer}
@@ -147,7 +152,7 @@ ul.hints{margin:12px 0 0;padding-left:20px;font-size:14px;color:var(--mute)}
  <p>Protótipo navegável. A cliente abre o app por um link do Instagram ou do WhatsApp, sem instalar nada, prova as peças da loja em uma foto sua e, se tiver dúvida, fala com a stylist.</p>
  <ol class="steps">
   <li><b>1</b>Escolhe as peças na vitrine</li>
-  <li><b>2</b>Envia uma foto do rosto e uma de corpo inteiro</li>
+  <li><b>2</b>Envia uma foto de corpo inteiro (selfie opcional)</li>
   <li><b>3</b>Vê a prova e salva o look</li>
   <li><b>4</b>Finaliza a compra na loja</li>
   <li><b>5</b>Dúvidas? Mentoria de estilo no WhatsApp</li>
@@ -198,7 +203,6 @@ function svg(p){
  return `<svg viewBox="0 0 120 160" aria-hidden="true"><defs>${defs}</defs>${sh}</svg>`;
 }
 const person = () => `<svg viewBox="0 0 200 300" preserveAspectRatio="xMidYMid slice" aria-label="Foto de exemplo"><rect width="200" height="300" fill="#f3e2e6"/><rect y="230" width="200" height="70" fill="#e9d0d6"/><circle cx="100" cy="52" r="22" fill="#c48f72"/><path d="M78 46Q80 22 100 24Q122 22 124 50Q126 70 118 78L116 52Q100 44 84 52L82 78Q74 66 78 46Z" fill="#3b2a24"/><rect x="92" y="72" width="16" height="14" fill="#c48f72"/><path d="M70 88Q100 78 130 88L136 170L128 172L124 120L122 180H78L76 120L72 172L64 170Z" fill="#d9c3cb"/><path d="M80 178H120L118 280H104L100 200L96 280H82Z" fill="#c2a9b2"/><path d="M64 170L60 214L68 214L72 172ZM136 170L140 214L132 214L128 172Z" fill="#c48f72"/></svg>`;
-const faceSvg = () => `<svg viewBox="0 0 100 100" aria-label="Rosto de exemplo"><rect width="100" height="100" fill="#f3e2e6"/><path d="M22 56Q20 14 50 14Q80 14 78 56Q80 80 70 92L68 56Q50 40 32 56L30 92Q20 80 22 56Z" fill="#3b2a24"/><ellipse cx="50" cy="54" rx="20" ry="25" fill="#c48f72"/><circle cx="42" cy="50" r="2.4" fill="#3b2a24"/><circle cx="58" cy="50" r="2.4" fill="#3b2a24"/><path d="M44 66Q50 70 56 66" stroke="#8a4a4a" stroke-width="2" fill="none"/><path d="M30 100Q50 84 70 100Z" fill="#d9c3cb"/></svg>`;
 const shot = (ph, sm, p, lab) => `<div class="shot">${sm ? person() : `<img src="${ph}" alt="Sua foto">`}${p ? `<div class="wear">${svg(p)}</div>` : ""}${lab ? `<em>${lab}</em>` : ""}</div>`;
 const card = p => `<button class="card" data-p="${p.id}"><div class="pic">${svg(p)}</div><b>${esc(p.n)}</b><span>${brl(p.p)}</span></button>`;
 const ic = {
@@ -242,23 +246,22 @@ const views = {
  },
  tryon(){
   if(!S.pid) return `<h2>Provador</h2><p class="sub">Escolha primeiro a peça que você quer provar.</p><button class="cta" data-go="home">Ir para a vitrine</button>`;
-  const p = byId(S.pid), hasF = S.face || S.sample, hasB = S.body || S.sample;
+  const p = byId(S.pid), hasB = S.body || S.sample;
   return `<button class="back" data-go="product">← Voltar à peça</button><h2>Provar em mim</h2>
   <div class="mini"><div class="pic">${svg(p)}</div><div><b>${esc(p.n)}</b><br><span class="sub">${brl(p.p)}</span></div></div>
-  <p class="sub">Duas fotos: o rosto ajuda a IA a manter seus traços, e o corpo inteiro, suas proporções.</p>
-  <div class="drops">
-   <label class="drop" for="fface">${S.face ? `<div class="face"><img src="${S.face}" alt="Foto do seu rosto"></div>` : S.sample ? `<div class="face">${faceSvg()}</div>` : `<span style="font-size:30px">🙂</span>`}
-    <b>${hasF ? "Trocar" : "Foto do rosto"}</b><span class="sub">De frente, sem óculos</span><input type="file" id="fface" accept="image/*"></label>
-   <label class="drop" for="fbody">${S.body ? `<img src="${S.body}" alt="Foto de corpo inteiro">` : S.sample ? `<div class="body">${shot(null, true)}</div>` : `<span style="font-size:30px">🧍‍♀️</span>`}
-    <b>${hasB ? "Trocar" : "Corpo inteiro"}</b><span class="sub">De frente, da cabeça aos pés</span><input type="file" id="fbody" accept="image/*"></label>
-  </div>
-  ${hasF && hasB ? "" : `<button class="cta ghost" data-sample>Usar fotos de exemplo</button>`}
+  <label class="drop" for="fbody">${S.body ? `<img src="${S.body}" alt="Foto de corpo inteiro">` : S.sample ? `<div class="body">${shot(null, true)}</div>` : `<span style="font-size:32px">📷</span>`}
+   <b>${hasB ? "Trocar foto" : "Enviar foto de corpo inteiro"}</b><span class="sub">De frente, da cabeça aos pés</span><input type="file" id="fbody" accept="image/*"></label>
+  ${hasB ? "" : `<button class="cta ghost" data-sample>Usar foto de exemplo</button>`}
+  <label class="selfie" for="fface">${S.face ? `<div class="face"><img src="${S.face}" alt="Sua selfie"></div>` : `<span class="face add">＋</span>`}
+   <span><b>${S.face ? "Selfie adicionada" : "Selfie (opcional)"}</b><span class="sub">${S.face ? "Toque para trocar." : "Ajuda a IA a manter seu rosto ainda mais fiel."}</span></span>
+   <input type="file" id="fface" accept="image/*"></label>
+  ${S.face ? `<button class="back" data-noface style="margin:0">Remover selfie</button>` : ""}
   <ul class="hints"><li>Boa luz, de preferência natural</li><li>Roupa mais justa ajuda a IA</li><li>Fundo simples, sem outras pessoas</li></ul>
   <label class="check"><input type="checkbox" id="ok" ${S.ok ? "checked" : ""}><span>Autorizo o uso das minhas fotos só para gerar as provas. Elas são apagadas automaticamente em 30 dias.</span></label>
-  <button class="cta" data-run ${hasF && hasB && S.ok ? "" : "disabled"}>Gerar minha prova</button>`;
+  <button class="cta" data-run ${hasB && S.ok ? "" : "disabled"}>Gerar minha prova</button>`;
  },
  loading(){
-  const st = ["Analisando seu rosto e seu corpo","Vestindo a peça em você","Finalizando os detalhes"];
+  const st = ["Analisando sua foto","Vestindo a peça em você","Finalizando os detalhes"];
   return `<div class="load"><div class="ring"></div><h2>Preparando sua prova…</h2>
   <ul class="lsteps">${st.map((t,i) => `<li class="${i < S.step ? "done" : ""}">${t}</li>`).join("")}</ul>
   <p class="note">No produto real, leva de 15 a 30 segundos.</p></div>`;
@@ -370,7 +373,8 @@ V.addEventListener("click", e => {
  else if(d.p){ S.pid = +d.p; S.size = null; go("product"); }
  else if(d.go){ go(d.go); }
  else if(d.size){ S.size = d.size; render(); }
- else if("sample" in d){ S.sample = true; S.face = null; S.body = null; render(); }
+ else if("sample" in d){ S.sample = true; S.body = null; render(); }
+ else if("noface" in d){ URL.revokeObjectURL(S.face); S.face = null; render(); }
  else if("run" in d){ run(); }
  else if("buy" in d){ const p = byId(S.pid); toast(p && p.url ? "No produto real, abre a página da peça na loja para finalizar a compra." : "No produto real, a cliente vai para o site, o WhatsApp ou o Instagram da loja, conforme configurado no painel."); }
  else if("save" in d){ S.looks.unshift({pid:S.pid, body:S.body, sample:S.sample}); toast("Look salvo em Meus looks ♡"); }
@@ -396,7 +400,7 @@ V.addEventListener("change", e => {
   const k = t.id === "fface" ? "face" : "body";
   if(S[k]) URL.revokeObjectURL(S[k]);
   S[k] = URL.createObjectURL(t.files[0]);
-  if(S.sample){ S.sample = false; }
+  if(k === "body") S.sample = false;
   render();
  }
  if(["ft","fc","fcol","fon"].includes(t.id)){ readDraft(); render(); }
